@@ -76,6 +76,14 @@ export default async function CaseStudy({ params }: Props) {
             ) : null}
           </div>
 
+          {project.tryIt ? (
+            <div className="mt-5 max-w-2xl space-y-2 text-sm leading-relaxed text-muted">
+              {project.tryIt.map((note) => (
+                <p key={note}>{note}</p>
+              ))}
+            </div>
+          ) : null}
+
           <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-4">
             {meta.map((m) => (
               <div key={m.label} className="bg-bg p-5">

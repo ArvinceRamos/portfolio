@@ -24,7 +24,7 @@ export const experience: Experience[] = [
     place: "University of Cebu",
     period: "Feb – May 2026",
     points: [
-      "Led the capstone and built the whole app myself: an AI chat that plans trips, with maps, weather and reminders.",
+      "Led the capstone and built the whole app myself: an AI chat that plans trips, with saved itineraries, maps and reminders.",
       "Later moved it to free services so it could stay online at no cost.",
     ],
   },

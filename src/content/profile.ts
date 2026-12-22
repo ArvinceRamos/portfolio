@@ -10,7 +10,7 @@ export const profile = {
   // TODO: add your LinkedIn profile URL; the link stays hidden while this is empty.
   linkedin: "",
   resume: "/resume.pdf",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://arvinceramos.vercel.app",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-ivory-mu-8jdf24wgz6.vercel.app",
   availability: "Open to full-time roles",
   description:
     "Arvince Ramos, a junior full stack developer from Cebu, Philippines. I build web apps with Next.js, React, Node.js, FastAPI and Postgres, and I write about what broke along the way.",
@@ -29,6 +29,6 @@ export const profile = {
 
 export const aiNote = [
   "I build with AI coding tools, mostly Claude Code. It writes a lot of the first drafts.",
-  "I split big features into small steps and give it written rules to follow. The marketplace was built in 15 phases with a CLAUDE.md file in the repo. Then I do the rest: read every change, run the tests, debug when it's wrong (it often is) and rewrite what I don't understand until I do.",
+  "I split big features into small steps and give it written rules to follow. The marketplace was built in 21 phases with a CLAUDE.md file in the repo. Then I do the rest: read every change, run the tests, debug when it's wrong (it often is) and rewrite what I don't understand until I do.",
   "If something is on this site, I should be able to walk you through it. If I can't yet, that's a gap I'm working on. Each project also lists what's still broken.",
 ];
