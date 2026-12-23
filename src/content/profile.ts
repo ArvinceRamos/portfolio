@@ -13,7 +13,7 @@ export const profile = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-ivory-mu-8jdf24wgz6.vercel.app",
   availability: "Open to full-time roles",
   description:
-    "Arvince Ramos, a junior full stack developer from Cebu, Philippines. I build web apps with Next.js, React, Node.js, FastAPI and Postgres, and I write about what broke along the way.",
+    "Arvince Ramos, a junior full stack developer from Cebu, Philippines. I build web and mobile apps with Next.js, React, React Native, Node.js, FastAPI and Postgres, and I write about what broke along the way.",
   bio: [
     "I finished my BS in Information Technology at the University of Cebu in June 2026. Before that I did a 1,000-hour internship at an IT company in Cebu, where I built their sales tracker.",
     "I learn best by building things that are a bit too big for me. A marketplace with its own ledger, a fitness app with hundreds of tests, an AI trip planner that runs on free services. Each one forced me to read docs I didn't understand yet, break things and fix them.",

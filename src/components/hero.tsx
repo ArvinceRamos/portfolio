@@ -29,10 +29,10 @@ export function Hero() {
             <span className="hidden text-muted sm:inline">· Cebu, PH ({profile.timezone})</span>
           </p>
 
-          <h1 className="mt-7 animate-fade-up text-[clamp(2.6rem,6.4vw,5rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-fg-strong [animation-delay:80ms]">
-            I build full stack web apps.{" "}
-            <span className="text-muted">Usually ones that are</span>{" "}
-            <span className="text-accent">a bit too hard for me.</span>
+          <h1 className="mt-7 animate-fade-up text-[clamp(2.4rem,5vw,4rem)] leading-[1.04] font-semibold tracking-[-0.045em] text-balance text-fg-strong [animation-delay:80ms]">
+            I build full stack web and mobile apps,{" "}
+            <span className="text-muted">and I choose projects that</span>{" "}
+            <span className="text-accent">teach me something new.</span>
           </h1>
 
           <p className="mt-6 max-w-xl animate-fade-up text-lg leading-relaxed text-muted [animation-delay:160ms]">
