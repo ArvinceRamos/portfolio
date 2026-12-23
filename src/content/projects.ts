@@ -135,11 +135,11 @@ export const projects: Project[] = [
     period: "Oct – Dec 2026",
     year: "2026",
     role: "Solo developer",
-    status: "Live",
+    status: "Website live · mobile app in progress",
     highlights: [
       "1,159 unit tests and 61 browser tests",
       "14 Postgres tables, all with row-level security",
-      "Website is live, Android app in progress",
+      "Mobile app built with React Native (Expo)",
     ],
     tags: [
       "Next.js",
@@ -172,6 +172,7 @@ export const projects: Project[] = [
         "Log your weight and see it on a chart. Steps and sleep are optional and show a 7-day average.",
         "A check-in compares your weight trend with your goal and suggests small changes.",
         "You can delete your account and all your data yourself.",
+        "A mobile app has the same features: Today, meals, workouts and progress. It isn't in a store yet.",
       ],
       how: [
         "Next.js 16 App Router. Server components and server actions talk to Supabase.",
@@ -179,7 +180,7 @@ export const projects: Project[] = [
         "Saves that touch several rows go through Postgres functions like save_meal_plan and save_workout_log, so they succeed or fail as one.",
         "The service-role key is server-only and used for one thing: deleting your own account.",
         "The calculator, meal planner, progression and check-in are plain TypeScript modules, which made them easy to test.",
-        "There is also a phone app (Expo, React Native). It uses the same database and the same TypeScript modules, so both give the same numbers. It isn't in a store yet.",
+        "There is also a phone app (Expo, React Native). It uses the same database and the same TypeScript modules, so both give the same numbers.",
         "GitHub Actions runs four jobs on every push: the website's checks, the phone app's checks, database tests and browser tests.",
       ],
       hard: [
@@ -204,7 +205,7 @@ export const projects: Project[] = [
           body: "The December redesign needed five database changes on a site that was already live. They were first tried on a local copy of the live structure with a test user, and the old version's database tests were run on the new structure. Then the live data was backed up, the changes were applied, and the row counts were compared before and after. No user rows were lost.",
         },
       ],
-      ai: "Built with a lot of help from Claude Code. I wrote what each part should do, reviewed the changes and ran the tests. I'm still going through parts of it until I can explain all of it without notes.",
+      ai: "Built with a lot of help from Claude Code. The repo has written rules for it to follow, and tests the code has to pass.",
       issues: [
         "The calorie numbers are estimates from standard formulas, not medical advice. The formula settings are marked as placeholders until someone qualified reviews them.",
         "The Privacy and Terms pages are still drafts.",
