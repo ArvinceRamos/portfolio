@@ -10,7 +10,7 @@ export const profile = {
   // TODO: add your LinkedIn profile URL; the link stays hidden while this is empty.
   linkedin: "",
   resume: "/resume.pdf",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-ivory-mu-8jdf24wgz6.vercel.app",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://arvinceramos.vercel.app",
   availability: "Open to full-time roles",
   description:
     "Arvince Ramos, a junior full stack developer from Cebu, Philippines. I build web and mobile apps with Next.js, React, React Native, Node.js, FastAPI and Postgres, and I write about what broke along the way.",
