@@ -111,7 +111,7 @@ export const projects: Project[] = [
           body: "Near the end I went through the app looking for ways to cheat it: money loopholes and permission holes. I wrote the findings down, fixed them in the next phase and added a test for each fix. One item, fake reviews from several accounts, is only partly fixed.",
         },
       ],
-      ai: "I built this over 21 phases with Claude Code. I planned each phase, reviewed the changes and ran the tests. The repo has a CLAUDE.md file with the rules I gave it. The order flow is a good example. I noticed while trying the site that a buyer could take an item without the seller agreeing, and I asked why. The AI researched how other marketplaces do it and proposed a plan. I approved it, and we built and tested it together.",
+      ai: "I built this over 21 phases with Claude Code. The idea and the decisions were mine, and Claude Code did the heavy coding so I could work faster. The repo has a CLAUDE.md file with the rules I gave it. The order flow is a good example. I noticed while trying the site that a buyer could take an item without the seller agreeing, and I asked why. The AI researched how other marketplaces do it and proposed a plan. I approved it, and we built and tested it together.",
       issues: [
         "Payments and couriers are simulated. This is not a real payment system.",
         "Order deadlines run every 5 minutes, but only while the API is awake. When the free server sleeps, they wait.",
@@ -205,7 +205,7 @@ export const projects: Project[] = [
           body: "The December redesign needed five database changes on a site that was already live. They were first tried on a local copy of the live structure with a test user, and the old version's database tests were run on the new structure. Then the live data was backed up, the changes were applied, and the row counts were compared before and after. No user rows were lost.",
         },
       ],
-      ai: "Built with a lot of help from Claude Code. The repo has written rules for it to follow, and tests the code has to pass.",
+      ai: "The idea and the decisions were mine. Claude Code did the heavy coding so I could work faster. The repo has written rules for it to follow, and tests the code has to pass.",
       issues: [
         "The calorie numbers are estimates from standard formulas, not medical advice. The formula settings are marked as placeholders until someone qualified reviews them.",
         "The Privacy and Terms pages are still drafts.",
@@ -280,7 +280,7 @@ export const projects: Project[] = [
           body: "The cron endpoint compares its secret with a constant-time check. The rate limiter uses the user ID when there is one and sends a Retry-After header. Reminders can only be created with a fixed set of fields, and users can mark them read or done but not delete them.",
         },
       ],
-      ai: "I used AI coding tools a lot here too, and it shows in places: one service file grew to more than 25,000 lines. Cleaning that up is next.",
+      ai: "The idea and the decisions were mine here too, and AI coding tools did a lot of the coding. It shows in places: one service file grew to more than 25,000 lines. Cleaning that up is next.",
       issues: [
         "Push notifications are probably broken. The code calls sendMulticast, which doesn't exist in firebase-admin 13.",
         "llm.service.js is about 25,600 lines and has dead code in it.",
@@ -307,7 +307,7 @@ export const otherWork: OtherWork[] = [
       "Notes and lookups in real time during a call.",
       "Breed search with autocomplete, so names are spelled right and entry is faster.",
       "Each breed is matched to its coat type and the company's price, so nobody looks prices up by hand.",
-      "Client profiles, call history and pet notes saved in a database. I still send them price and data updates.",
+      "Client profiles, call history and pet notes saved in a database.",
     ],
     tags: ["React", "Node.js"],
     image: {

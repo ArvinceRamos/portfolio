@@ -15,7 +15,6 @@ export const experience: Experience[] = [
     points: [
       "Built a call-assistant web app (React, Node.js) that staff use during customer calls.",
       "Added breed autocomplete and automatic breed to coat type to price matching.",
-      "Still send them price and data updates.",
     ],
   },
   {
@@ -24,7 +23,7 @@ export const experience: Experience[] = [
     place: "University of Cebu",
     period: "Feb – May 2026",
     points: [
-      "Led the capstone and built the whole app myself: an AI chat that plans trips, with saved itineraries, maps and reminders.",
+      "Led the capstone as its only developer: an AI chat that plans trips, with saved itineraries, maps and reminders.",
       "Later moved it to free services so it could stay online at no cost.",
     ],
   },

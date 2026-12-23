@@ -28,7 +28,7 @@ export const profile = {
 };
 
 export const aiNote = [
-  "I build with AI coding tools, mostly Claude Code. It writes a lot of the first drafts.",
-  "I split big features into small steps and give it written rules to follow. The marketplace was built in 21 phases with a CLAUDE.md file in the repo. Then I do the rest: read every change, run the tests, debug when it's wrong (it often is) and rewrite what I don't understand until I do.",
+  "I use AI coding tools, mostly Claude Code, to work faster. The ideas and the decisions are mine. Claude Code does the heavy part, like the coding.",
+  "I split big features into small steps and give it written rules to follow. The marketplace was built in 21 phases with a CLAUDE.md file in the repo.",
   "If something is on this site, I should be able to walk you through it. If I can't yet, that's a gap I'm working on. Each project also lists what's still broken.",
 ];
