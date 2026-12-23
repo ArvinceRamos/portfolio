@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { getProject, projects } from "@/content/projects";
+import { getProject, projects, type Shot } from "@/content/projects";
 import { profile } from "@/content/profile";
 import { FadeIn } from "@/components/fade-in";
 import { buttonStyles, Container, GitHubIcon, Tag } from "@/components/ui";
@@ -117,6 +117,13 @@ export default async function CaseStudy({ params }: Props) {
 
             <CaseSection index="02" title="What it does">
               <BulletList items={cs.what} />
+              {cs.shots ? (
+                <div className="mt-8 space-y-6">
+                  {cs.shots.map((s) => (
+                    <Screenshot key={s.src} shot={s} />
+                  ))}
+                </div>
+              ) : null}
             </CaseSection>
 
             <CaseSection index="03" title="How it works">
@@ -129,6 +136,11 @@ export default async function CaseStudy({ params }: Props) {
                   <div key={h.title}>
                     <h3 className="text-lg font-semibold text-fg-strong">{h.title}</h3>
                     <p className="mt-2 leading-relaxed text-fg/90">{h.body}</p>
+                    {h.shot ? (
+                      <div className="mt-5">
+                        <Screenshot shot={h.shot} />
+                      </div>
+                    ) : null}
                   </div>
                 ))}
               </div>
@@ -159,6 +171,11 @@ export default async function CaseStudy({ params }: Props) {
                   </li>
                 ))}
               </ul>
+              {cs.next ? (
+                <p className="mt-6 leading-relaxed text-fg/90">
+                  <span className="font-medium text-fg-strong">Next:</span> {cs.next}
+                </p>
+              ) : null}
             </CaseSection>
           </div>
 
@@ -210,6 +227,22 @@ function CaseSection({ index, title, children }: { index: string; title: string;
         <div className="mt-5">{children}</div>
       </section>
     </FadeIn>
+  );
+}
+
+function Screenshot({ shot }: { shot: Shot }) {
+  return (
+    <figure>
+      <Image
+        src={shot.src}
+        alt={shot.alt}
+        width={shot.width}
+        height={shot.height}
+        sizes="(min-width: 768px) 672px, 100vw"
+        className="h-auto w-full rounded-2xl border border-line"
+      />
+      <figcaption className="mt-2 text-sm text-muted">{shot.caption}</figcaption>
+    </figure>
   );
 }
 

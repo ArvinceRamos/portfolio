@@ -1,3 +1,5 @@
+export type Shot = { src: string; alt: string; width: number; height: number; caption: string };
+
 export type Project = {
   slug: string;
   title: string;
@@ -16,10 +18,14 @@ export type Project = {
   caseStudy: {
     why: string;
     what: string[];
+    /** Extra pictures shown under "What it does". */
+    shots?: Shot[];
     how: string[];
-    hard: { title: string; body: string }[];
+    hard: { title: string; body: string; shot?: Shot }[];
     ai: string;
     issues: string[];
+    /** What I plan to do next, shown under the known issues. */
+    next?: string;
   };
 };
 
@@ -53,7 +59,7 @@ export const projects: Project[] = [
     ],
     tags: ["Next.js", "TypeScript", "FastAPI", "Python", "PostgreSQL", "Supabase", "Docker", "Playwright"],
     image: {
-      src: "/images/projects/marketplace.webp",
+      src: "/images/projects/marketplace-home.webp",
       alt: "Marketplace home page with a portfolio demo banner, category filters and recently listed items",
     },
     links: {
@@ -67,10 +73,10 @@ export const projects: Project[] = [
     caseStudy: {
       why: "I wanted to build something with money rules in it, where a small bug could cost someone. A marketplace has listings, chat, offers, orders, refunds and disputes, and each of those has edge cases. I used the public features of Carousell PH as a guide. No code, branding or content was copied.",
       what: [
+        "Sellers accept or decline every order, and can see the buyer's record first. An item stays listed until the seller accepts or a payment goes through, and the buyer is refunded in full if the seller declines or doesn't answer in 24 hours.",
+        "A test-mode checkout with a wallet, courier tracking, cash on delivery and a 6-digit handover code for meetups. No real money moves.",
         "Sellers list new or secondhand items with photos.",
         "Buyers search, filter, follow sellers, chat and make offers.",
-        "Sellers accept or decline every order, and can see the buyer's record first.",
-        "A test-mode checkout with a wallet, courier tracking, cash on delivery and a 6-digit handover code for meetups. No real money moves.",
         "Reviews, disputes and automatic refunds when someone doesn't answer.",
         "An admin side with a reports queue, hidden listings, restricted users and an audit log.",
         "One-click demo accounts for a buyer, a seller and a moderator.",
@@ -89,6 +95,13 @@ export const projects: Project[] = [
         {
           title: "Pressing Buy shouldn't be enough",
           body: "At first, pressing Buy reserved the item right away. Nobody asked the seller, so anyone could take items off the market without paying. I looked at how Vinted, eBay, Carousell and Shopee handle it and changed the flow. A cash order is now a request, and the item stays listed until the seller accepts. An online order holds the item only after payment, and the buyer is refunded in full if the seller declines or doesn't answer in 24 hours. Buyers can have three open requests at a time, and backing out on three different sellers in 30 days pauses cash orders for that buyer.",
+          shot: {
+            src: "/images/projects/marketplace-seller-request.webp",
+            alt: "A seller's order page showing the buyer's record and buttons to accept or decline",
+            width: 1600,
+            height: 1000,
+            caption: "What a seller sees before accepting. The buyer is fictional.",
+          },
         },
         {
           title: "Two people paying at the same moment",
@@ -113,7 +126,7 @@ export const projects: Project[] = [
       ],
       ai: "I built this over 21 phases with Claude Code. The idea and the decisions were mine, and Claude Code did the heavy coding so I could work faster. The repo has a CLAUDE.md file with the rules I gave it. The order flow is a good example. I noticed while trying the site that a buyer could take an item without the seller agreeing, and I asked why. The AI researched how other marketplaces do it and proposed a plan. I approved it, and we built and tested it together.",
       issues: [
-        "Payments and couriers are simulated. This is not a real payment system.",
+        "Payments and couriers are simulated, and it will stay a demo. This is not a real payment system.",
         "Order deadlines run every 5 minutes, but only while the API is awake. When the free server sleeps, they wait.",
         "Buyer limits are per account, so someone with several accounts could get around them. Sign-ups are closed on the live demo for now.",
         "Demo accounts are shared, so visitors can see each other's changes until I reset them by hand.",
@@ -124,6 +137,7 @@ export const projects: Project[] = [
         "Browser tests cover buying, but not shipping, disputes, chat or photo uploads, and they only use Chrome.",
         "The git history doesn't show the first 15 phases. Those 18 commits have almost the same timestamp. Later phases were committed as they were finished.",
       ],
+      next: "Small fixes first: a newer Node version, search that handles typos and a proper 404 for missing pages. After that, browser tests for shipping, disputes and chat.",
     },
   },
   {
@@ -153,8 +167,8 @@ export const projects: Project[] = [
       "React Native (Expo)",
     ],
     image: {
-      src: "/images/projects/rvfit.webp",
-      alt: "RvFit landing page with a daily calorie and macro preview",
+      src: "/images/projects/rvfit-today.webp",
+      alt: "RvFit Today page with calories left, today's meals and the next workout",
     },
     links: {
       live: "https://rv-fit.vercel.app/",
@@ -172,7 +186,23 @@ export const projects: Project[] = [
         "Log your weight and see it on a chart. Steps and sleep are optional and show a 7-day average.",
         "A check-in compares your weight trend with your goal and suggests small changes.",
         "You can delete your account and all your data yourself.",
-        "A mobile app has the same features: Today, meals, workouts and progress. It isn't in a store yet.",
+        "A mobile app has the same features: Today, meals, workouts and progress. It's for Android first and isn't in a store yet.",
+      ],
+      shots: [
+        {
+          src: "/images/projects/rvfit-progress.webp",
+          alt: "RvFit Progress page with a weight chart and a weigh-in form",
+          width: 2560,
+          height: 1600,
+          caption: "The Progress page on the website, with made-up test data.",
+        },
+        {
+          src: "/images/projects/rvfit-workout-done.webp",
+          alt: "RvFit screen after a workout, showing 9 sets done and a squat up by 2.5 kg",
+          width: 2560,
+          height: 1600,
+          caption: "After a workout, you see what went up since last time.",
+        },
       ],
       how: [
         "Next.js 16 App Router. Server components and server actions talk to Supabase.",
@@ -210,7 +240,7 @@ export const projects: Project[] = [
         "The calorie numbers are estimates from standard formulas, not medical advice. The formula settings are marked as placeholders until someone qualified reviews them.",
         "The Privacy and Terms pages are still drafts.",
         "I haven't watched real beginners use it yet. The test plan is written, but nobody has run it.",
-        "The phone app was tested on an Android emulator only. The December redesign is in its code, but there is no new build yet. It has never run on an iPhone.",
+        "The phone app can't be downloaded yet. It was tested on an Android emulator, and the latest build (1.0.2, November 2026) still has the old design. The code is made for iPhone too, but it has never been built or run on one.",
         "The database limits how much one account can save per day, but there is no limit on how fast requests can come in.",
         "It hasn't been tested with a real screen reader. Automatic accessibility checks run on every page.",
       ],
@@ -231,10 +261,10 @@ export const projects: Project[] = [
       "Runs on free services only",
       "93 tests (50 backend, 43 web)",
     ],
-    tags: ["React", "Vite", "Node.js", "Express", "Firebase", "Gemini", "Leaflet", "OpenStreetMap"],
+    tags: ["React", "Vite", "Node.js", "Express", "Firebase", "Gemini", "Leaflet", "OpenStreetMap", "React Native (Expo)", "TypeScript"],
     image: {
-      src: "/images/projects/travelmate.webp",
-      alt: "TravelMate AI home screen with suggested trip ideas and a chat box with a microphone button",
+      src: "/images/projects/travelmate-home.webp",
+      alt: "TravelMate AI home screen with six trip ideas and a chat box with microphone and voice buttons",
     },
     links: {
       live: "https://travelmate-ai-psi.vercel.app/",
@@ -245,9 +275,25 @@ export const projects: Project[] = [
       what: [
         "Chat with the assistant. It asks a few questions first (dates, who's going, budget), then writes a day-by-day itinerary with an estimated budget.",
         "Save the itinerary and see its stops and route on an interactive map. If a place isn't on the map, tap to place the pin yourself.",
-        "Get reminders for timed stops.",
+        "Get reminders for timed stops, in the app and as push notifications.",
         "Talk to it and have it read answers out loud, using the browser's Web Speech API.",
         "Sign in with email or Google, and add a profile photo.",
+      ],
+      shots: [
+        {
+          src: "/images/projects/travelmate-itinerary.webp",
+          alt: "TravelMate AI saved itinerary for three days in Manila, with times, places and notes for each stop",
+          width: 1478,
+          height: 834,
+          caption: "A saved three-day Manila itinerary.",
+        },
+        {
+          src: "/images/projects/travelmate-map.webp",
+          alt: "TravelMate AI map of Manila with numbered stops joined by a route",
+          width: 1638,
+          height: 825,
+          caption: "The same trip on the map, with its stops and route.",
+        },
       ],
       how: [
         "React 18 and Vite on the frontend, with Leaflet for maps. AI replies are rendered as Markdown and cleaned with DOMPurify.",
@@ -256,7 +302,8 @@ export const projects: Project[] = [
         "One provider layer for Gemini, OpenAI, Groq and a local Ollama model, with a fallback model, retries and friendly error messages. It runs on Gemini's free tier now.",
         "Places and routes come from free services built on OpenStreetMap: Nominatim, Photon and OSRM.",
         "Pins aren't hardcoded. When you save a trip, each stop is looked up by name near the destination and the result is stored with the itinerary, so the map opens without searching again.",
-        "An external cron job calls a secret-protected endpoint to create reminders.",
+        "A free external cron job calls a secret-protected endpoint every 5 minutes to create reminders.",
+        "There is also a separate mobile app, TravelMate Mobile, built with Expo and React Native in TypeScript (about 17,700 lines). Its code is in a private repository. The website is all JavaScript.",
       ],
       hard: [
         {
@@ -280,9 +327,10 @@ export const projects: Project[] = [
           body: "The cron endpoint compares its secret with a constant-time check. The rate limiter uses the user ID when there is one and sends a Retry-After header. Reminders can only be created with a fixed set of fields, and users can mark them read or done but not delete them.",
         },
       ],
-      ai: "The idea and the decisions were mine here too, and AI coding tools did a lot of the coding. It shows in places: one service file grew to more than 25,000 lines. Cleaning that up is next.",
+      ai: "The idea and the decisions were mine here too, and AI coding tools did a lot of the coding. It shows in places: one service file grew to more than 25,000 lines.",
       issues: [
-        "Push notifications are probably broken. The code calls sendMulticast, which doesn't exist in firebase-admin 13.",
+        "Push notifications need permission on each device, and iPhone users must add the site to their Home Screen first.",
+        "Reminders are checked every 5 minutes, so they can arrive about 2 minutes early or a few minutes late.",
         "llm.service.js is about 25,600 lines and has dead code in it.",
         "The chat endpoint lets guests through. It is rate limited, and so is stop lookup, but the search, routing and weather routes have no auth or rate limit.",
         "Rate limiting is in memory, per serverless instance.",
@@ -292,6 +340,7 @@ export const projects: Project[] = [
         "OpenStreetMap doesn't list every place, especially bars and small restaurants, so some pins must be placed by hand.",
         "It depends on free public services and free AI quotas that can change.",
       ],
+      next: "Split up the 25,000-line file and remove its dead code, then add end-to-end tests that run automatically.",
     },
   },
 ];
